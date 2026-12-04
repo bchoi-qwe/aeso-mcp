@@ -59,7 +59,7 @@ jobs:
           .model-venv/bin/python -m scripts.benchmark_native_tool_agent --fixture-python .venv/bin/python --shard "$SHARD" --total-shards 3 --output native-tool.json
       - name: Retain raw model and MCP results
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: native-tool-${{ matrix.shard }}
           path: native-tool.json
@@ -79,7 +79,7 @@ jobs:
       - name: Score only fully verified model shards
         run: python -m scripts.aggregate_native_tool_agent --root shards --output native-summary.json
       - name: Retain final score
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: native-tool-summary
           path: native-summary.json
